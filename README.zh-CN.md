@@ -1,16 +1,39 @@
-# 茉莉 Studio · World
+# 茉莉 Moli Studio
 
-[English](README.md) · [下载源码](https://github.com/liusawh-design/MoliStudio/releases/latest) · [安装步骤](#构建与测试)
+在 Windows 本地增强视频。先看清一帧，再决定整批怎么导出。
 
-在 Windows 上本地增强视频。拖动分割线检查同一帧的变化，放大查看脸部、字幕和轮廓，满意后再批量导出。
+[**下载 Windows 64 位启动器**](https://github.com/liusawh-design/MoliStudio/releases/download/v0.2.0/MoliStudio-Windows-x64.exe) · [下载 30 秒动态对比](https://github.com/liusawh-design/MoliStudio/releases/download/v0.2.0/MoliStudio-Beicheng-1080p.mp4) · [English](README.md) · [源码](https://github.com/liusawh-design/MoliStudio/archive/refs/tags/v0.2.0.zip)
+
+[![《背城》动态对比，上排全景，下排局部](docs/beicheng-preview.webp)](https://github.com/liusawh-design/MoliStudio/releases/download/v0.2.0/MoliStudio-Beicheng-1080p.mp4)
+
+*《背城》创作者提供的原片和最终成片。左侧 480p，右侧 4K，下排放大同一区域。茉莉的独立实测见下方[导出用时](#导出用时)。*
+
+## 快速开始
+
+1. 把 [MoliStudio-Windows-x64.exe](https://github.com/liusawh-design/MoliStudio/releases/download/v0.2.0/MoliStudio-Windows-x64.exe) 保存到单独的可写文件夹，双击后点「下载并启动」。无需单独安装 Python 或 FFmpeg。
+2. 初次体验可选轻量模型 Real-ESR General x4v3。也可选「仅用内置滤镜」。模型下载失败时切换到内置滤镜重试，已校验的组件会保留。
+3. 测试片 Solstice 自动打开后，点「渲染预览」查看太阳周围的刻度。轮廓有白边时，调低细节清晰度。到「导出设置」选尺寸，点「批量导出」。默认保存到原片旁的 Moli 文件夹。
+
+首次需联网下载约 300 MB 组件，选装模型另需 5 或 67 MB。预留 2 GB 空间，之后将启动器和 Moli-0.2.0 文件夹放在一起即可离线使用。启动器未签名，可查看[校验值及安装源码](windows/README.md)。[从源码运行](#构建与测试) · [反馈显卡测试结果](https://github.com/liusawh-design/MoliStudio/issues/new?template=hardware.md)
+
+## 导出用时
+
+| 处理方式 | 48 帧总耗时 | 平均帧/秒 | 整卡显存增量 |
+| --- | ---: | ---: | ---: |
+| 细节锐化 · CPU | 9.1 秒 | 5.26 | — |
+| 自然降噪 · CPU | 9.9 秒 | 4.84 | — |
+| Real-ESR General x4v3 · DirectML | 33.7 秒 | 1.43 | +923 MiB |
+| Real-ESRGAN x2plus · DirectML | 93.5 秒 | 0.51 | +1,091 MiB |
+
+使用 i9-10850K 和 RTX 5060 Ti 16 GB，每档各测一次。将 2 秒、24 帧/秒的 Solstice 从 960 × 540 导出至 1920 × 1080，计入模型加载、H.264 软件编码和成片检查。显存增量取整张显卡采样峰值减起始值，含其他程序的波动。长视频速度可能不同。[完整测试方法](docs/benchmark.md)
+
+## 更多同帧对比
 
 ![《背城》第2集，七七 · 面部与发丝，左侧 480p 原片与右侧 4K 成片](docs/beicheng-qiqi.jpg)
 
 **《背城》原片与成片对比**　左侧为 856 × 480 原始素材，右侧为 3840 × 2160 最终成片。先看七七的发丝和眼睫，再对照下排金框区域的放大细节。
 
 这 15 组同帧图由《背城》创作者提供，统一放在茉莉风格的展示框中。右侧取自已有的 4K 成片，未用当前版本重新渲染。[剧照说明](NOTICE.md)
-
-## 更多同帧对比
 
 **第 66 集 · 暮色万家**　对照薄翼上的接缝、远处的楼顶和街灯。点击图片可查看大图。
 
@@ -83,12 +106,6 @@
 
 </details>
 
-## 快速开始
-
-**首次使用** 先安装 Python 3.12 x64 和完整 FFmpeg，确保 ffmpeg 和 ffprobe 都在 PATH 中。解压源码后双击 Start-Moli.cmd，首次启动会联网安装 Python 依赖。日常处理可以离线进行。源代码版默认可以用自然降噪和细节锐化，无需模型。
-
-这是源码预览版，未附带预编译程序、模型权重或 NVIDIA 运行库。所有控制均在新版内完成，没有旧版窗口、启动音乐或升级提示。软件不会启动 Topaz。程序不上传素材，不自动下载模型。
-
 ## 第一次使用
 
 1. 将视频拖入窗口，或点击左侧的加号。文件夹按钮会导入该目录的视频，跳过子目录和重复项。左侧可选择当前查看的片段，移除任务不会删除文件。
@@ -101,7 +118,7 @@
 
 ### 用内置锐化试跑
 
-运行 [测试片脚本](examples/make_demo.py) 生成 Solstice.mp4，导入后选择细节锐化，点击“渲染预览”。拖动分割线，检查太阳周围的细线和文字。这个例子无需下载模型。
+启动器自带测试片。源码用户可运行 [测试片脚本](examples/make_demo.py) 生成 Solstice.mp4，导入后选择细节锐化，点击“渲染预览”。拖动分割线，检查太阳周围的细线和文字。这个例子无需下载模型。
 
 ## 设备与性能
 
@@ -117,6 +134,8 @@
 简体中文、繁體中文、English、日本語、한국어、Español、Français、Deutsch、Português、Italiano、Русский、العربية、हिन्दी、Türkçe、Bahasa Indonesia、ไทย、Tiếng Việt、Bahasa Melayu、Nederlands、Polski、Українська、فارسی、עברית、Svenska、Dansk、Norsk、Suomi、Ελληνικά、Čeština、Magyar、Română、বাংলা、اردو、தமிழ்、తెలుగు、मराठी、Kiswahili、Български、Hrvatski、Slovenčina、Српски、Català、Lietuvių、Eesti、Latviešu
 
 ## 构建与测试
+
+源码版需要 Python 3.12 x64 和完整 FFmpeg，确保 ffmpeg 和 ffprobe 都在 PATH 中。也可解压源码后双击 Start-Moli.cmd，首次启动联网安装 Python 依赖。
 
 使用 Python 3.12、Windows x64 和完整 FFmpeg 及 ffprobe，将二者加入 PATH。本机使用 FFmpeg 9.0.2。兼容模式可直接从源码运行，无需额外的 DLSS 或 FlashVSR 运行时。要使用 ONNX，将可信模型放到 models/，参考 [模型说明](MODELS.md)。
 
@@ -158,5 +177,4 @@ fetch.py 仅手动执行，从上游下载并校验四个文件。额外的 ONNX
 
 打包后要把 FlashVSR 源码目录复制到 dist/MoliWorld/，并将 video.py、hardware.py、clarity.py 一起放入其 FlashVSR/ 子目录。在最终目录创建独立运行环境并校验权重。Professional/ 只需要原生第一层及其依赖。新的运行目录不得放入旧版界面程序。
 
-本仓库只提供源码，未打包权重、原始视频、软件运行库、FFmpeg 或 NVIDIA 组件。主工作台采用 GNU GPL v3，第三方代码见 NOTICE.md。发布二进制前需单独核对分发条件。尚未在全新电脑上重建外部原生组件。
-
+仓库不附带模型权重、完整原片、FFmpeg 或 NVIDIA 组件。主工作台采用 GNU GPL v3，第三方代码见 NOTICE.md。发布二进制前需单独核对分发条件。尚未在全新电脑上重建外部原生组件。

@@ -2,21 +2,25 @@
 
 # Moli Studio · 茉莉
 
-**See what changed before you export the whole video.**
+**Enhance video locally on Windows. Check one frame before exporting a batch.**
 
-[简体中文](README.zh-CN.md) · [Download source](https://github.com/liusawh-design/MoliStudio/releases/latest) · [Try the demo](#try-the-demo) · [Share a GPU test](https://github.com/liusawh-design/MoliStudio/issues/new?template=hardware.md)
+[**Download for Windows x64**](https://github.com/liusawh-design/MoliStudio/releases/download/v0.2.0/MoliStudio-Windows-x64.exe) · [30-second MP4](https://github.com/liusawh-design/MoliStudio/releases/download/v0.2.0/MoliStudio-Beicheng-1080p.mp4) · [简体中文](README.zh-CN.md) · [Source](https://github.com/liusawh-design/MoliStudio/archive/refs/tags/v0.2.0.zip)
 
-![Windows x64](https://img.shields.io/badge/Windows-x64-37344f) ![Python](https://img.shields.io/badge/Python-3.12-6948ab) ![Interface languages](https://img.shields.io/badge/UI_languages-45-58417a) [![License](https://img.shields.io/badge/license-GPLv3-37344f)](LICENSE)
+![Windows x64](https://img.shields.io/badge/Windows-x64-37344f) ![UI languages](https://img.shields.io/badge/UI_languages-45-58417a) [![License](https://img.shields.io/badge/license-GPLv3-37344f)](LICENSE)
 
 </div>
 
-![Beicheng, episode 2 · Qiqi · Face and hair · 480p source at left and 4K master at right](docs/beicheng-qiqi.jpg)
+[![Beicheng · 480p source and 4K master in motion, detail crops below](docs/beicheng-preview.webp)](https://github.com/liusawh-design/MoliStudio/releases/download/v0.2.0/MoliStudio-Beicheng-1080p.mp4)
 
-**Beicheng (《背城》) · Source and final master**
+*Beicheng · 480p source on the left, finished 4K master on the right. The creator supplied both versions. See the [Solstice test](#export-times) for Moli's measured results.*
 
-Compare the 856 × 480 source on the left with the 3840 × 2160 master on the right. The lower row enlarges the gold boxes so you can inspect Qiqi’s hair and eyelashes.
+## Quick start
 
-The creator of *Beicheng* supplied these 15 frame comparisons. The Moli Studio viewer frames the original boards. The 4K panels come from the finished production and were not re-rendered with this release. [Image credits](NOTICE.md)
+1. Save [MoliStudio-Windows-x64.exe](https://github.com/liusawh-design/MoliStudio/releases/download/v0.2.0/MoliStudio-Windows-x64.exe) in its own writable folder. Double-click it and select **Download & launch**. No separate Python or FFmpeg installation is needed.
+2. Try **Real-ESR General x4v3** for a lightweight AI model. Choose **Built-in filters only** to skip model downloads. If the model host is unreachable, switch to filters and retry.
+3. In the included *Solstice* clip, click **Render preview**. Compare the ticks around the sun. Lower **Detail clarity** if you see bright edges. Choose **Output** to change resolution, then **Export queue**. By default files go into a new Moli folder beside the source.
+
+**First run** requires internet for about 300 MB of components plus 5 or 67 MB for the optional model. Allow 2 GB free. Keep the EXE beside the Moli-0.2.0 folder for offline use. The launcher is unsigned. [Verify the download](windows/README.md) · [Run from source](#run-from-source) · [Share a GPU test](https://github.com/liusawh-design/MoliStudio/issues/new?template=hardware.md)
 
 Moli Studio is a local Windows video enhancer for editors who need to check faces, captions and fine edges before committing to a batch. Drop in a clip, pick a frame and render a preview. Pan both views together to spot over-sharpened skin, broken letters or halos.
 
@@ -25,7 +29,28 @@ Moli Studio is a local Windows video enhancer for editors who need to check face
 - **Protect the original.** Exports use new filenames. Moli checks timing, frame counts, selected audio tracks and output decoding before saving.
 - **Work in your language.** Switch between [45 interface languages](README.zh-CN.md#语言列表). Press F1 for searchable guidance.
 
+## Export times
+
+| Processing | 48 frames | Frames/s | GPU memory change¹ |
+| --- | ---: | ---: | ---: |
+| Sharpen · CPU | 9.1 s | 5.26 | — |
+| Denoise · CPU | 9.9 s | 4.84 | — |
+| Real-ESR General x4v3 · DirectML | 33.7 s | 1.43 | +923 MiB |
+| Real-ESRGAN x2plus · DirectML | 93.5 s | 0.51 | +1,091 MiB |
+
+One run per mode on an i9-10850K and RTX 5060 Ti 16 GB. Each export of the 2-second Solstice test pattern goes from 960 × 540 to 1920 × 1080. Timings include model setup, software H.264 encoding and output checks. Longer clips may perform differently.
+
+¹ Peak sampled **whole GPU** use minus its starting value, including other applications. [Method and settings](docs/benchmark.md)
+
 ## Beicheng frame gallery
+
+![Beicheng, episode 2 · Qiqi · Face and hair · 480p source at left and 4K master at right](docs/beicheng-qiqi.jpg)
+
+**Beicheng (《背城》) · Source and final master**
+
+Compare the 856 × 480 source on the left with the 3840 × 2160 master on the right. The lower row enlarges the gold boxes so you can inspect Qiqi’s hair and eyelashes.
+
+The creator of *Beicheng* supplied these 15 frame comparisons. The 4K panels come from the finished production and were not re-rendered with this release. [Image credits](NOTICE.md)
 
 **Episode 66 · City lights at dusk** — Follow the seams in the canopy, then compare the distant rooftops and streetlights. Open any image for a closer look.
 
@@ -98,9 +123,9 @@ Moli Studio is a local Windows video enhancer for editors who need to check face
 
 </details>
 
-## Quick start
+## Run from source
 
-This preview is a **source release** for Windows x64. The built-in filters run without model weights or a dedicated GPU. Install [Python 3.12](https://www.python.org/downloads/windows/) and a [full FFmpeg build](https://ffmpeg.org/download.html#build-windows) with both `ffmpeg` and `ffprobe` on PATH. We tested FFmpeg 9.0.2 with libx264, libx265 and prores_ks.
+For development, use Windows x64. The built-in filters run without model weights or a dedicated GPU. Install [Python 3.12](https://www.python.org/downloads/windows/) and a [full FFmpeg build](https://ffmpeg.org/download.html#build-windows) with both `ffmpeg` and `ffprobe` on PATH. We tested FFmpeg 9.0.2 with libx264, libx265 and prores_ks.
 
 [Download the source ZIP](https://github.com/liusawh-design/MoliStudio/archive/refs/heads/main.zip), extract it and double-click **Start-Moli.cmd**. On first run it creates a local Python environment and fetches the packages listed in [requirements.txt](requirements.txt). You can also run the equivalent commands in PowerShell.
 
@@ -114,7 +139,7 @@ py -3.12 -m venv .venv
 
 ## Try the demo
 
-Generate a moving test pattern with fine lines, small text and controlled noise. No sample download or personal footage is needed.
+The launcher includes Solstice.mp4. From a source checkout, generate a moving test pattern with fine lines, small text and controlled noise. No sample download or personal footage is needed.
 
 ```powershell
 .\.venv\Scripts\python.exe examples\make_demo.py
@@ -147,5 +172,4 @@ A repeatable hardware report is especially useful. Try **Solstice** and [post yo
 
 [Development and tests](CONTRIBUTING.md) · [Advanced setup](docs/advanced.md) · [Project notices](NOTICE.md) · [GPL v3](LICENSE)
 
-Moli builds on [FFmpeg](https://ffmpeg.org/), [ONNX Runtime](https://onnxruntime.ai/), [Veyra](https://github.com/Likely7/Veyra-NRVideo) and [FlashVSR](https://github.com/OpenImagingLab/FlashVSR). Third-party code retains its own notices. This repository does not include proprietary runtimes, pretrained weights or user videos.
-
+Moli builds on [FFmpeg](https://ffmpeg.org/), [ONNX Runtime](https://onnxruntime.ai/), [Veyra](https://github.com/Likely7/Veyra-NRVideo) and [FlashVSR](https://github.com/OpenImagingLab/FlashVSR). Third-party code retains its own notices. This repository does not include proprietary runtimes, pretrained weights or the full source footage.

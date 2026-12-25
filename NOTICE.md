@@ -13,6 +13,6 @@ FlashVSR/ 下的 wan.py、tiny.py、utils.py、TCDecoder.py 源自 [OpenImagingL
 
 ## 《背城》剧照 / Beicheng stills
 
-`docs/beicheng-*.jpg` 中的《背城》画面由创作者提供，用于对照原始素材和最终成片，相关画面权利归原权利人所有。软件的 GPL 许可不涵盖这些影视画面。仓库不含原视频。
+`docs/beicheng-*.jpg`、首页动态预览和发布页演示视频中的《背城》画面由创作者提供，用于对照原始素材和最终成片，相关画面权利归原权利人所有。软件的 GPL 许可不涵盖这些影视画面。仓库不含完整原片。
 
-The film imagery from *Beicheng* in `docs/beicheng-*.jpg` was supplied by the creator to compare the source footage with the final master. Rights remain with the respective rights holders. The software's GPL license does not cover this imagery. The original video is excluded.
+The film imagery from *Beicheng* in `docs/beicheng-*.jpg`, the animated preview and release demo videos was supplied by the creator to compare the source footage with the final master. Rights remain with the respective rights holders. The software's GPL license does not cover this imagery. Full source videos are excluded.
