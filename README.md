@@ -10,9 +10,13 @@
 
 </div>
 
-![Same frame from Beicheng showing hair, eyebrows and a smile before and after local enhancement](docs/beicheng-smile.jpg)
+![Beicheng, episode 2 · Qiqi · Face and hair · 480p source at left and 4K master at right](docs/beicheng-qiqi.jpg)
 
-**Beicheng (《背城》) · 00:29.8** — Look at the backlit hair and the edges of the eyebrows. Both panels show the same crop at the same scale. The left side comes directly from the 856 × 480 source. The right side is a Moli preview at 3852 × 2160.
+**Beicheng (《背城》) · Source and final master**
+
+Compare the 856 × 480 source on the left with the 3840 × 2160 master on the right. The lower row enlarges the gold boxes so you can inspect Qiqi’s hair and eyelashes.
+
+The creator of *Beicheng* supplied these 15 frame comparisons. The Moli Studio viewer frames the original boards. The 4K panels come from the finished production and were not re-rendered with this release. [Image credits](NOTICE.md)
 
 Moli Studio is a local Windows video enhancer for editors who need to check faces, captions and fine edges before committing to a batch. Drop in a clip, pick a frame and render a preview. Pan both views together to spot over-sharpened skin, broken letters or halos.
 
@@ -21,30 +25,78 @@ Moli Studio is a local Windows video enhancer for editors who need to check face
 - **Protect the original.** Exports use new filenames. Moli checks timing, frame counts, selected audio tracks and output decoding before saving.
 - **Work in your language.** Switch between [45 interface languages](README.zh-CN.md#语言列表). Press F1 for searchable guidance.
 
-## Inside the workspace
+## Beicheng frame gallery
 
-![Moli Studio showing the robot's lens in synchronized panes with both controls at 100%](docs/beicheng-app.jpg)
+**Episode 66 · City lights at dusk** — Follow the seams in the canopy, then compare the distant rooftops and streetlights. Open any image for a closer look.
 
-**Preview settings** · Compatibility mode → ONNX → [Real-ESRGAN x2plus](MODELS.md) on DirectML. Intensity and detail clarity are both at 100%. Moli runs the 2× model and then resizes to 2160p, preserving the source aspect ratio. The model weights are a separate download.
+![Beicheng, episode 66 · City lights at dusk · 480p source at left and 4K master at right](docs/beicheng-dusk.jpg)
 
 <details>
-<summary>Compare three more frames from Beicheng</summary>
+<summary>Faces, machinery and detail crops · 5 images</summary>
 
-**00:10.0 · Lens rings and panel seams**
+**02   ·   Aye · Eyes and skin   ·   Ep. 02**
 
-![The robot's glowing lens and surrounding metalwork, before and after](docs/beicheng-lens.jpg)
+![Beicheng, episode 2 · Aye · Eyes and skin · 480p source at left and 4K master at right](docs/beicheng-aye.jpg)
 
-**00:55.0 · Grey hair and lines around the eyes**
+**03   ·   Mechanical arm · Metal joints   ·   Ep. 02**
 
-![An older man's face at the same scale in both panes](docs/beicheng-portrait.jpg)
+![Beicheng, episode 2 · Mechanical arm · Metal joints · 480p source at left and 4K master at right](docs/beicheng-arm.jpg)
 
-**00:07.0 · A small subject in a wide shot**
+**04   ·   Mech · Lenses and cables   ·   Ep. 01**
 
-![The robot's claw and a distant roofline in the same frame](docs/beicheng-motion.jpg)
+![Beicheng, episode 1 · Mech · Lenses and cables · 480p source at left and 4K master at right](docs/beicheng-mech.jpg)
+
+**05   ·   Sky dragon · Scales and wings   ·   Ep. 01**
+
+![Beicheng, episode 1 · Sky dragon · Scales and wings · 480p source at left and 4K master at right](docs/beicheng-dragon.jpg)
+
+**06   ·   Viaduct · Distant architecture   ·   Ep. 02**
+
+![Beicheng, episode 2 · Viaduct · Distant architecture · 480p source at left and 4K master at right](docs/beicheng-viaduct.jpg)
 
 </details>
 
-These are still previews. High settings can introduce texture or change facial features. Check several nearby frames before exporting. The [film stills](NOTICE.md) are included for demonstration only.
+<details>
+<summary>Skyways and the underwater chamber · 4 images</summary>
+
+**08   ·   Racing above the clouds   ·   Ep. 73**
+
+![Beicheng, episode 73 · Racing above the clouds · 480p source at left and 4K master at right](docs/beicheng-race.jpg)
+
+**09   ·   Cross-city convoy   ·   Ep. 68**
+
+![Beicheng, episode 68 · Cross-city convoy · 480p source at left and 4K master at right](docs/beicheng-convoy.jpg)
+
+**10   ·   Deep blue chamber   ·   Ep. 30**
+
+![Beicheng, episode 30 · Deep blue chamber · 480p source at left and 4K master at right](docs/beicheng-blue.jpg)
+
+**11   ·   Skyway loop   ·   Ep. 73**
+
+![Beicheng, episode 73 · Skyway loop · 480p source at left and 4K master at right](docs/beicheng-rail.jpg)
+
+</details>
+
+<details>
+<summary>Heavy armor, the jump and the cloud city · 4 images</summary>
+
+**12   ·   Heavy armor   ·   Ep. 66**
+
+![Beicheng, episode 66 · Heavy armor · 480p source at left and 4K master at right](docs/beicheng-armor.jpg)
+
+**13   ·   High-altitude jump   ·   Ep. 38**
+
+![Beicheng, episode 38 · High-altitude jump · 480p source at left and 4K master at right](docs/beicheng-jump.jpg)
+
+**14   ·   Storm route   ·   Ep. 73**
+
+![Beicheng, episode 73 · Storm route · 480p source at left and 4K master at right](docs/beicheng-storm.jpg)
+
+**15   ·   City above the clouds   ·   Ep. 64**
+
+![Beicheng, episode 64 · City above the clouds · 480p source at left and 4K master at right](docs/beicheng-sky.jpg)
+
+</details>
 
 ## Quick start
 
@@ -61,10 +113,6 @@ py -3.12 -m venv .venv
 ```
 
 ## Try the demo
-
-![Moli Studio comparing the original and sharpened Solstice frame in the Windows desktop app](docs/solstice.jpg)
-
-*Moli Studio running the built-in Sharpen filter on [Solstice](examples/make_demo.py). Drag the divider across the lettering or inspect the same crop at 2×.*
 
 Generate a moving test pattern with fine lines, small text and controlled noise. No sample download or personal footage is needed.
 
