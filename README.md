@@ -10,9 +10,9 @@
 
 </div>
 
-![Moli Studio comparing the original and sharpened Solstice frame in the Windows desktop app](docs/solstice.jpg)
+![Same frame from Beicheng showing hair, eyebrows and a smile before and after local enhancement](docs/beicheng-smile.jpg)
 
-*Moli Studio running the built-in Sharpen filter on [Solstice](examples/make_demo.py). Drag the divider across the lettering or inspect the same crop at 2×.*
+**Beicheng (《背城》) · 00:29.8** — Look at the backlit hair and the edges of the eyebrows. Both panels show the same crop at the same scale. The left side comes directly from the 856 × 480 source. The right side is a Moli preview at 3852 × 2160.
 
 Moli Studio is a local Windows video enhancer for editors who need to check faces, captions and fine edges before committing to a batch. Drop in a clip, pick a frame and render a preview. Pan both views together to spot over-sharpened skin, broken letters or halos.
 
@@ -20,6 +20,31 @@ Moli Studio is a local Windows video enhancer for editors who need to check face
 - **Compare the same pixels.** Use a split view or synchronized side-by-side crops. Adjust detail clarity on a cached preview without running the model again.
 - **Protect the original.** Exports use new filenames. Moli checks timing, frame counts, selected audio tracks and output decoding before saving.
 - **Work in your language.** Switch between [45 interface languages](README.zh-CN.md#语言列表). Press F1 for searchable guidance.
+
+## Inside the workspace
+
+![Moli Studio showing the robot's lens in synchronized panes with both controls at 100%](docs/beicheng-app.jpg)
+
+**Preview settings** · Compatibility mode → ONNX → [Real-ESRGAN x2plus](MODELS.md) on DirectML. Intensity and detail clarity are both at 100%. Moli runs the 2× model and then resizes to 2160p, preserving the source aspect ratio. The model weights are a separate download.
+
+<details>
+<summary>Compare three more frames from Beicheng</summary>
+
+**00:10.0 · Lens rings and panel seams**
+
+![The robot's glowing lens and surrounding metalwork, before and after](docs/beicheng-lens.jpg)
+
+**00:55.0 · Grey hair and lines around the eyes**
+
+![An older man's face at the same scale in both panes](docs/beicheng-portrait.jpg)
+
+**00:07.0 · A small subject in a wide shot**
+
+![The robot's claw and a distant roofline in the same frame](docs/beicheng-motion.jpg)
+
+</details>
+
+These are still previews. High settings can introduce texture or change facial features. Check several nearby frames before exporting. The [film stills](NOTICE.md) are included for demonstration only.
 
 ## Quick start
 
@@ -36,6 +61,10 @@ py -3.12 -m venv .venv
 ```
 
 ## Try the demo
+
+![Moli Studio comparing the original and sharpened Solstice frame in the Windows desktop app](docs/solstice.jpg)
+
+*Moli Studio running the built-in Sharpen filter on [Solstice](examples/make_demo.py). Drag the divider across the lettering or inspect the same crop at 2×.*
 
 Generate a moving test pattern with fine lines, small text and controlled noise. No sample download or personal footage is needed.
 

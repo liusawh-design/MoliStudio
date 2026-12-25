@@ -10,3 +10,9 @@ FlashVSR/ 下的 wan.py、tiny.py、utils.py、TCDecoder.py 源自 [OpenImagingL
 
 
 语言包的部分译文在开发阶段通过 [MADLAD-400](https://huggingface.co/google/madlad400-3b-mt)、CTranslate2 和 OpenCC 生成，并进行编辑。应用内不包含翻译模型，也不会调用翻译服务。
+
+## 《背城》剧照 / Beicheng stills
+
+`docs/beicheng-*.jpg` 中的《背城》画面仅用于展示茉莉的增强效果，相关画面权利归原权利人所有。软件的 GPL 许可不涵盖这些影视画面。仓库不含原视频。
+
+The film imagery from *Beicheng* in `docs/beicheng-*.jpg` appears here for demonstration. Rights remain with the respective rights holders. The software's GPL license does not cover this imagery. The original video is excluded.
